@@ -1,6 +1,6 @@
 # Small Language Models as Reasoning Agents
 
-Fine-tuning a small embedding model for a next-best-offer case. Theory in the deck; practice in
+Fine-tuning a small embedding model for a next-best-offer case. Practice in
 four self-contained notebooks that run fully on a laptop CPU (no GPU, no API keys, only a
 one-time ~90MB model download).
 
@@ -10,7 +10,6 @@ Started from a base given at a summer school; I ran the notebooks and experiment
 
 | File | What |
 |---|---|
-| `slm-agents-part3.pptx` | Theory deck |
 | `notebooks/01_dataset_and_baseline.ipynb` | The NBO case, synthetic data, off-the-shelf embeddings fail |
 | `notebooks/02_finetune_embeddings.ipynb` | Contrastive finetuning by hand — recall jumps |
 | `notebooks/03_embedding_space_health.ipynb` | Collapse metrics + a deliberate crash |
