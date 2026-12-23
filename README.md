@@ -1,27 +1,19 @@
-# Small Language Models as Reasoning Agents
+# Fine-tuning a small language model to suggest bank products
 
-Fine-tuning a small embedding model for a next-best-offer case. Practice in
-four self-contained notebooks that run fully on a laptop CPU (no GPU, no API keys, only a
-one-time ~90MB model download).
+Can a small AI model learn which product to suggest to which customer, on a normal laptop? Tested with 12 invented products and 600 invented customers.
 
-Started from a base given at a summer school; I ran the notebooks and experimented from there.
+**Result:** the right product came first 45.8% of the time before training and 100% after, on customers it had not seen. They are built from the same phrases as the training data, so this shows that the method works, not how it would do with real people.
 
-## Contents
-
-| File | What |
+| Notebook | What happens |
 |---|---|
-| `notebooks/01_dataset_and_baseline.ipynb` | The NBO case, synthetic data, off-the-shelf embeddings fail |
-| `notebooks/02_finetune_embeddings.ipynb` | Contrastive finetuning by hand — recall jumps |
-| `notebooks/03_embedding_space_health.ipynb` | Collapse metrics + a deliberate crash |
-| `notebooks/04_advanced_architectures.ipynb` | Multi-head shared embedding + Mixture of Experts |
-| `notebooks/nbo_utils.py` | Shared dataset & encoding helpers (explained in notebook 01) |
-
-## Setup
+| `01_dataset_and_baseline` | How the ready-made model does |
+| `02_finetune_embeddings` | Training it: 45.8% to 100% |
+| `03_embedding_space_health` | Breaking it on purpose: down to 13.3% |
+| `04_advanced_architectures` | Two extensions, no saved results yet |
 
 ```bash
 pip install torch transformers pandas scikit-learn matplotlib jupyter
-jupyter lab   # then run the notebooks in order, 01 → 04
+jupyter lab   # run the notebooks in order
 ```
 
-Model: `all-MiniLM-L6-v2` (22M parameters). Notebook 02 trains it in ~2–5 min on CPU.
-Notebook 02 saves artifacts that 03 and 04 reuse — run in order.
+Starting material from a summer school in 2026.
